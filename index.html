@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walt Academy Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal/styles.css">
+</head>
+<body>
+
+<div id="login" class="login-wrap">
+  <form class="login-card" id="loginForm">
+    <h1>Walt Academy Portal</h1>
+    <p>Sign in with the email and password your school administrator gave you.</p>
+    <label>Email<input type="email" id="email" required></label>
+    <label>Password<input type="password" id="password" required></label>
+    <button class="btn" type="submit" style="width:100%">Sign In</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</div>
+
+<div id="shell" class="shell hidden">
+  <aside>
+    <h2>Walt Academy</h2>
+    <span class="role" id="roleLabel"></span>
+    <nav id="navLinks"></nav>
+    <button class="logout" id="logoutBtn">Log Out</button>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script src="/portal/fees.js"></script>
+<script src="/portal/app.js"></script>
+</body>
+</html>
