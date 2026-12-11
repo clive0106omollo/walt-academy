@@ -1,30 +1,24 @@
-const express = require('express');
-const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const db = require('../db');
-const { requireAuth } = require('../middleware/auth');
 
-const router = express.Router();
-
-router.post('/login', (req, res) => {
-  const { email, password } = req.body || {};
-  if (!email || !password) return res.status(400).json({ error: 'Email and password are required.' });
-
-  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase().trim());
-  if (!user || !bcrypt.compareSync(password, user.password_hash)) {
-    return res.status(401).json({ error: 'Incorrect email or password.' });
+function requireAuth(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ error: 'Not logged in.' });
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch {
+    res.status(401).json({ error: 'Your session has expired. Please log in again.' });
   }
+}
 
-  const token = jwt.sign(
-    { id: user.id, name: user.name, email: user.email, role: user.role },
-    process.env.JWT_SECRET,
-    { expiresIn: '12h' }
-  );
-  res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
-});
+function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({ error: "You don't have permission to do that." });
+    }
+    next();
+  };
+}
 
-router.get('/me', requireAuth, (req, res) => {
-  res.json({ user: req.user });
-});
-
-module.exports = router;
+module.exports = { requireAuth, requireRole };
