@@ -90,28 +90,12 @@ CREATE TABLE IF NOT EXISTS notices (
 );
 `);
 
-function seed() {
-  const classNames = ['Playgroup', 'PP1', 'PP2', 'Grade 1', 'Grade 2', 'Grade 3',
-    'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'];
-  const insertClass = db.prepare('INSERT OR IGNORE INTO classes (name) VALUES (?)');
-  classNames.forEach(n => insertClass.run(n));
-
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@waltacademy.test';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
-  const existingAdmin = db.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
-  if (!existingAdmin) {
-    const hash = bcrypt.hashSync(adminPassword, 10);
-    db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?,?,?,?)')
-      .run('Head Administrator', adminEmail, hash, 'admin');
-    console.log(`Seeded admin account: ${adminEmail} / ${adminPassword} (change this password after first login)`);
-  }
-}
-
 // ---------- Fee management (v2): multi-year fee structure, profiles, receipts ----------
 function addColumn(table, col, ddl) {
   const cols = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
   if (!cols.includes(col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`);
 }
+
 addColumn('students', 'parent_name', 'TEXT');
 addColumn('students', 'parent_phone', 'TEXT');
 addColumn('students', 'status', "TEXT DEFAULT 'Active'");
@@ -196,13 +180,21 @@ CREATE TABLE IF NOT EXISTS fee_receipts (
   voided_by INTEGER REFERENCES users(id),
   voided_at TEXT
 );
+
+CREATE INDEX IF NOT EXISTS idx_students_class ON students(class_id);
+CREATE INDEX IF NOT EXISTS idx_students_parent ON students(parent_user_id);
+CREATE INDEX IF NOT EXISTS idx_attendance_student_date ON attendance(student_id, date);
 CREATE INDEX IF NOT EXISTS idx_receipts_year_term ON fee_receipts(year, term);
 CREATE INDEX IF NOT EXISTS idx_receipts_student ON fee_receipts(student_id);
 `);
 
 // Class order drives promotion (Baby Class -> ... -> Grade 9) and sorting everywhere.
-const CLASS_ORDER = ['Baby Class', 'Playgroup', 'PP1', 'PP2', 'Grade 1', 'Grade 2', 'Grade 3',
-  'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'];
+const CLASS_ORDER = [
+  'Baby Class', 'Playgroup', 'PP1', 'PP2',
+  'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6',
+  'Grade 7', 'Grade 8', 'Grade 9'
+];
+
 function ensureClassOrder() {
   const ins = db.prepare('INSERT OR IGNORE INTO classes (name) VALUES (?)');
   CLASS_ORDER.forEach(n => ins.run(n));
@@ -210,8 +202,20 @@ function ensureClassOrder() {
   CLASS_ORDER.forEach((n, i) => upd.run((i + 1) * 10, n));
   db.prepare('UPDATE classes SET sort_order = 1000 + id WHERE sort_order IS NULL').run();
 }
-ensureClassOrder();
 
+function seed() {
+  const adminEmail = process.env.ADMIN_EMAIL || 'admin@waltacademy.test';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
+  const existingAdmin = db.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
+  if (!existingAdmin) {
+    const hash = bcrypt.hashSync(adminPassword, 10);
+    db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?,?,?,?)')
+      .run('Head Administrator', adminEmail, hash, 'admin');
+    console.log(`Seeded admin account: ${adminEmail} / ${adminPassword} (change this password after first login)`);
+  }
+}
+
+ensureClassOrder();
 seed();
 
 if (require.main === module && process.argv.includes('--seed-only')) {
