@@ -309,7 +309,10 @@ $('#mosaic').innerHTML=gal.map((g,i)=>`<button data-i="${i}" aria-label="Open ph
 const cls=[['Playgroup','Early Years Teachers','DSC_7942.jpg','Playgroup class teacher with young learners'],['Lower Primary','PP1 – Grade 3 Teachers','DSC_7899.jpg','Lower primary class teacher with students'],['Upper Primary','Grade 4 – 6 Teachers','DSC_7906.jpg','Upper primary class teacher with students'],['Junior Secondary','Grade 7 – 9 Teachers','DSC_7940.jpg','Junior secondary students in maroon sweaters with teacher']];
 $('#classes').innerHTML=cls.map(c=>`<figure><div class="pic"><img data-img="${c[2]}" alt="${c[3]}" loading="lazy"></div><figcaption><h4>${c[0]}</h4><p>${c[1]}</p></figcaption></figure>`).join('');
 $('#logo').src=$('#logo2').src=BASE+'walt_logo.png';
-document.querySelectorAll('[data-img]').forEach(i=>i.src=BASE+i.dataset.img);
+document.querySelectorAll('img').forEach(i=>{
+  i.onerror=()=>{i.style.display='none';};
+  if(i.dataset.img)i.src=BASE+i.dataset.img;
+});
 // nav
 const nav=$('#nav'),menu=$('#menu');
 addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60));
@@ -317,7 +320,7 @@ $('#bg').onclick=()=>menu.classList.toggle('open');
 menu.onclick=e=>{if(e.target.tagName==='A')menu.classList.remove('open')};
 // lightbox
 const lb=$('#lb'),lbi=lb.querySelector('img');let cur=0;
-const show=i=>{cur=(i+gal.length)%gal.length;lbi.src=BASE+gal[cur][0];lbi.alt=gal[cur][1];lb.classList.add('on')};
+const show=i=>{cur=(i+gal.length)%gal.length;lbi.style.display='';lbi.src=BASE+gal[cur][0];lbi.alt=gal[cur][1];lb.classList.add('on')};
 $('#mosaic').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
 lb.querySelector('.p').onclick=()=>show(cur-1);
