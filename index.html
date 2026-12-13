@@ -1,37 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walt Academy Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/portal/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Walt Academy Portal</title>
+  <link rel="stylesheet" href="/portal/styles.css">
 </head>
 <body>
+  <div id="login" class="login-wrap hidden">
+    <form class="login-card" id="loginForm">
+      <h1>Walt Academy</h1>
+      <p>Sign in to the school portal</p>
+      <label>Email<input type="email" id="email" required autocomplete="username"></label>
+      <label>Password<input type="password" id="password" required autocomplete="current-password"></label>
+      <button type="submit" class="btn" style="width:100%">Sign in</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+  </div>
 
-<div id="login" class="login-wrap">
-  <form class="login-card" id="loginForm">
-    <a href="/" style="display:inline-block;margin-bottom:10px;font-size:0.85rem;text-decoration:none">&larr; Back to Walt Academy Home</a>
-    <h1>Walt Academy Portal</h1>
-    <p>Sign in with the email and password your school administrator gave you.</p>
-    <label>Email<input type="email" id="email" autocomplete="username" required></label>
-    <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
-    <button class="btn" type="submit" style="width:100%">Sign In</button>
-    <p class="err" id="loginErr"></p>
-  </form>
-</div>
+  <div id="shell" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand">Walt Academy<span>School Portal</span></div>
+      <nav id="navLinks"></nav>
+      <div class="foot">
+        <div id="roleLabel" style="text-transform:capitalize;margin-bottom:6px"></div>
+        <button id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
 
-<div id="shell" class="shell hidden">
-  <aside>
-    <h2>Walt Academy</h2>
-    <span class="role" id="roleLabel"></span>
-    <nav id="navLinks"></nav>
-    <button type="button" class="logout" id="logoutBtn">Log Out</button>
-  </aside>
-  <main id="main"></main>
-</div>
-
-<script src="/portal/fees.js"></script>
-<script src="/portal/app.js"></script>
+  <script src="/portal/fees.js"></script>
+  <script src="/portal/app.js"></script>
 </body>
 </html>
