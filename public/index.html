@@ -1,16 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walt Academy Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Walt Academy of Excellence | Ugunja, Siaya County</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped styles for the public school landing page (#publicSite) so portal styles.css is untouched */
+    #publicSite {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --ink: #1e1b18;
+      --muted: #5c534a;
+      --accent: #6e1d27;
+      --accent-dark: #4f121a;
+      --gold: #c99b3b;
+      --border: #e5dfd5;
+      font-family: 'Jost', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    #publicSite.hidden { display: none !important; }
+    #publicSite * { box-sizing: border-box; }
+
+    #publicSite .pub-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(30, 27, 24, 0.94);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #publicSite .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    #publicSite .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+    #publicSite .pub-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    #publicSite .pub-nav a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    #publicSite .pub-nav a:hover { color: var(--gold); }
+    #publicSite .portal-trigger {
+      background: var(--gold);
+      color: #1e1b18;
+      border: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 5px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    #publicSite .portal-trigger:hover { filter: brightness(1.06); }
+
+    #publicSite .hero {
+      background:
+        linear-gradient(120deg, rgba(35, 10, 14, 0.85), rgba(30, 27, 24, 0.72)),
+        url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: #fff;
+      padding: 5.5rem 1.25rem;
+    }
+    #publicSite .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    #publicSite .location {
+      display: inline-block;
+      color: #f3d28a;
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+      font-weight: 500;
+    }
+    #publicSite .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      line-height: 1.08;
+      margin: 0 0 1rem;
+      max-width: 15ch;
+      color: #fff;
+    }
+    #publicSite .hero p {
+      max-width: 56ch;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.08rem;
+      margin: 0 0 1.75rem;
+    }
+    #publicSite .actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    #publicSite .pub-btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+    }
+    #publicSite .pub-btn-primary {
+      background: var(--gold);
+      color: #1e1b18;
+    }
+    #publicSite .pub-btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    #publicSite .pub-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+    #publicSite .section-head { margin-bottom: 2rem; }
+    #publicSite .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--accent-dark);
+      margin: 0 0 0.35rem;
+    }
+    #publicSite .section-head p {
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 0;
+    }
+    #publicSite .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    #publicSite .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+    #publicSite .card h3 {
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+    #publicSite .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0;
+    }
+    #publicSite .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    #publicSite .gallery-grid img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    #publicSite .enquiry-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    #publicSite .enquiry-box form {
+      display: grid;
+      gap: 0.9rem;
+    }
+    #publicSite .enquiry-box label {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    #publicSite .enquiry-box input,
+    #publicSite .enquiry-box select,
+    #publicSite .enquiry-box textarea {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #cfc6b8;
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    #publicSite .status-msg {
+      font-size: 0.92rem;
+      color: var(--accent-dark);
+      min-height: 1.2em;
+    }
+    #publicSite .pub-footer {
+      background: #1e1b18;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    #publicSite .pub-footer button {
+      background: none;
+      border: none;
+      color: #f3d28a;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    /* Portal visibility helpers */
+    .portal-hidden { display: none !important; }
+    .back-to-site {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      background: none;
+      border: none;
+      color: #6e1d27;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
 
-<div id="login" class="login-wrap">
+<!-- 1. PUBLIC SCHOOL LANDING PAGE (shown first on /) -->
+<div id="publicSite">
+  <header class="pub-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#">Walt Academy of Excellence</a>
+      <nav class="pub-nav" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Enquire</a>
+        <button type="button" class="portal-trigger" id="openPortalBtn">Portal Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="location">Ugunja, Siaya County, Kenya</span>
+      <h1>Walt Academy of Excellence</h1>
+      <p>
+        Fountain of Knowledge, Wisdom and Skills. Nurturing minds and building
+        futures through quality CBC education from Playgroup through Junior Secondary.
+      </p>
+      <div class="actions">
+        <a class="pub-btn pub-btn-primary" href="#programs">Explore Programs</a>
+        <a class="pub-btn pub-btn-outline" href="#contact">Enquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" id="about">
+    <div class="section-head">
+      <h2>About Us</h2>
+      <p>Committed to academic excellence, strong values, and holistic growth in Ugunja, Siaya County.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>CBC Foundation</h3>
+        <p>Structured competency-based learning that builds strong literacy, numeracy, and practical skills at every stage.</p>
+      </div>
+      <div class="card">
+        <h3>Dedicated Mentors</h3>
+        <p>Supportive teachers guiding learners with individual attention, discipline, and encouragement.</p>
+      </div>
+      <div class="card">
+        <h3>Holistic Growth</h3>
+        <p>Balancing classroom achievement with character formation, creativity, and co-curricular participation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" id="programs">
+    <div class="section-head">
+      <h2>Academic &amp; Additional Programs</h2>
+      <p>Comprehensive learning pathways from early years to Junior Secondary.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Early Years &amp; Primary</h3>
+        <p>Playgroup, PP1, PP2, and Primary grades nurturing curiosity, confidence, and core competencies.</p>
+      </div>
+      <div class="card">
+        <h3>Junior Secondary</h3>
+        <p>Preparing learners for upper pathways with analytical skills, subject depth, and guided projects.</p>
+      </div>
+      <div class="card">
+        <h3>Additional Programs</h3>
+        <p>Day care, music, computer classes, and foreign languages to broaden every learner's talents.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" id="facilities">
+    <div class="section-head">
+      <h2>Facilities</h2>
+      <p>A safe, welcoming environment designed for focused study and active learning.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Classrooms &amp; Learning Spaces</h3>
+        <p>Bright, well-equipped classrooms supporting interactive lessons and group activities.</p>
+      </div>
+      <div class="card">
+        <h3>Computer &amp; Practical Labs</h3>
+        <p>Hands-on digital and practical learning spaces to build real-world skills early.</p>
+      </div>
+      <div class="card">
+        <h3>Safe Campus &amp; Grounds</h3>
+        <p>Secure grounds in Ugunja with space for structured play, movement, and school events.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" id="gallery">
+    <div class="section-head">
+      <h2>Campus Gallery</h2>
+      <p>Moments from our classrooms, labs, and learning spaces.</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Learners in classroom" />
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80" alt="Books and study materials" />
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Computer learning session" />
+      <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=900&q=80" alt="School learning environment" />
+    </div>
+  </section>
+
+  <section class="pub-section" id="contact">
+    <div class="section-head">
+      <h2>Enquire Now</h2>
+      <p>Reach out regarding admissions, programs, or school visits in Ugunja, Siaya County.</p>
+    </div>
+    <div class="enquiry-box">
+      <div>
+        <h3>Admissions &amp; Enquiries</h3>
+        <p style="color: var(--muted); margin-top: 0.5rem;">
+          Location: Ugunja, Siaya County, Kenya<br />
+          Programs: Playgroup through Junior Secondary, plus Day Care, Music, Computer Classes &amp; Foreign Languages.
+        </p>
+      </div>
+      <form id="enquiryForm">
+        <label>Parent / Guardian Name
+          <input type="text" name="name" required placeholder="Your full name" />
+        </label>
+        <label>Phone or Email
+          <input type="text" name="contact" required placeholder="07XX XXX XXX or email@example.com" />
+        </label>
+        <label>Program of Interest
+          <select name="program">
+            <option>Playgroup / PP1 / PP2</option>
+            <option>Primary (Grades 1–6)</option>
+            <option>Junior Secondary (Grades 7–9)</option>
+            <option>Day Care / Music / Computer / Languages</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea name="message" rows="3" placeholder="Ask about admissions, fees, or visits..."></textarea>
+        </label>
+        <button class="pub-btn pub-btn-primary" type="submit">Send Enquiry</button>
+        <div class="status-msg" id="enquiryStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="pub-footer">
+    <p>&copy; <span id="yr"></span> Walt Academy of Excellence — Ugunja, Siaya County, Kenya · <button type="button" id="footerPortalBtn">Admin &amp; Staff Portal</button></p>
+  </footer>
+</div>
+
+<!-- 2. EXISTING PORTAL LOGIN & DASHBOARD (exact IDs preserved for app.js & fees.js) -->
+<div id="login" class="login-wrap portal-hidden">
   <form class="login-card" id="loginForm">
+    <button type="button" class="back-to-site" id="backToSiteBtn">&larr; Back to School Website</button>
     <h1>Walt Academy Portal</h1>
     <p>Sign in with the email and password your school administrator gave you.</p>
     <label>Email<input type="email" id="email" required></label>
@@ -30,6 +426,51 @@
   <main id="main"></main>
 </div>
 
+<script>
+  (function () {
+    const publicSite = document.getElementById('publicSite');
+    const loginWrap = document.getElementById('login');
+    const shell = document.getElementById('shell');
+
+    function showPortal() {
+      publicSite.classList.add('hidden');
+      if (shell.classList.contains('hidden')) {
+        loginWrap.classList.remove('portal-hidden');
+      }
+    }
+
+    function showPublicSite() {
+      loginWrap.classList.add('portal-hidden');
+      publicSite.classList.remove('hidden');
+    }
+
+    // Open portal automatically if URL path is /portal or hash is #portal
+    if (window.location.pathname.startsWith('/portal') || window.location.hash === '#portal') {
+      showPortal();
+    }
+
+    // If app.js unhides #shell after login or saved session, keep #publicSite hidden
+    const observer = new MutationObserver(() => {
+      if (!shell.classList.contains('hidden')) {
+        publicSite.classList.add('hidden');
+        loginWrap.classList.add('portal-hidden');
+      }
+    });
+    observer.observe(shell, { attributes: true, attributeFilter: ['class'] });
+
+    document.getElementById('openPortalBtn').addEventListener('click', showPortal);
+    document.getElementById('footerPortalBtn').addEventListener('click', showPortal);
+    document.getElementById('backToSiteBtn').addEventListener('click', showPublicSite);
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('enquiryStatus').textContent =
+        'Thank you. Your enquiry has been noted—please contact the school office directly to confirm admission details.';
+      this.reset();
+    });
+  })();
+</script>
 <script src="fees.js"></script>
 <script src="app.js"></script>
 </body>
