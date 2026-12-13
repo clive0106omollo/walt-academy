@@ -11,10 +11,11 @@
 
 <div id="login" class="login-wrap">
   <form class="login-card" id="loginForm">
+    <a href="/" style="display:inline-block;margin-bottom:10px;font-size:0.85rem;text-decoration:none">&larr; Back to Walt Academy Home</a>
     <h1>Walt Academy Portal</h1>
     <p>Sign in with the email and password your school administrator gave you.</p>
-    <label>Email<input type="email" id="email" required></label>
-    <label>Password<input type="password" id="password" required></label>
+    <label>Email<input type="email" id="email" autocomplete="username" required></label>
+    <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
     <button class="btn" type="submit" style="width:100%">Sign In</button>
     <p class="err" id="loginErr"></p>
   </form>
@@ -25,7 +26,7 @@
     <h2>Walt Academy</h2>
     <span class="role" id="roleLabel"></span>
     <nav id="navLinks"></nav>
-    <button class="logout" id="logoutBtn">Log Out</button>
+    <button type="button" class="logout" id="logoutBtn">Log Out</button>
   </aside>
   <main id="main"></main>
 </div>
