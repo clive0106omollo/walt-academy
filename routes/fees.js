@@ -6,19 +6,25 @@ const { canAccessStudent } = require('../middleware/scope');
 const router = express.Router();
 router.use(requireAuth);
 
+const r2 = n => Math.round(Number(n || 0) * 100) / 100;
+const toId = v => {
+  const n = parseInt(v, 10);
+  return Number.isInteger(n) && n > 0 ? n : null;
+};
+
 function summarize(invoice) {
   const payments = db
-    .prepare('SELECT id, amount, method, recorded_by, created_at FROM fee_payments WHERE invoice_id = ? ORDER BY id DESC')
+    .prepare('SELECT id, amount, method, recorded_by, paid_at FROM fee_payments WHERE invoice_id = ? ORDER BY id DESC')
     .all(invoice.id);
 
-  const paid = payments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
-  const due = Number(invoice.amount_due || 0);
+  const paid = r2(payments.reduce((sum, p) => sum + Number(p.amount || 0), 0));
+  const due = r2(invoice.amount_due || 0);
 
   return {
     ...invoice,
     amount_due: due,
     amount_paid: paid,
-    balance: due - paid,
+    balance: r2(due - paid),
     payments,
   };
 }
@@ -27,13 +33,17 @@ function summarize(invoice) {
 router.get('/', (req, res) => {
   const { studentId } = req.query || {};
 
-  if (studentId) {
-    if (!canAccessStudent(req.user, studentId)) {
+  if (studentId !== undefined && studentId !== '') {
+    const sid = toId(studentId);
+    if (!sid) {
+      return res.status(400).json({ error: 'Invalid student ID.' });
+    }
+    if (!canAccessStudent(req.user, sid)) {
       return res.status(403).json({ error: "You don't have permission to view these fees." });
     }
     const invoices = db
       .prepare('SELECT * FROM fee_invoices WHERE student_id = ? ORDER BY due_date IS NULL, due_date, id DESC')
-      .all(studentId)
+      .all(sid)
       .map(summarize);
     return res.json({ invoices });
   }
@@ -67,12 +77,16 @@ router.get('/', (req, res) => {
 
 // Fee invoices + payment status for one student
 router.get('/student/:studentId', (req, res) => {
-  if (!canAccessStudent(req.user, req.params.studentId)) {
+  const sid = toId(req.params.studentId);
+  if (!sid) {
+    return res.status(400).json({ error: 'Invalid student ID.' });
+  }
+  if (!canAccessStudent(req.user, sid)) {
     return res.status(403).json({ error: "You don't have permission to view these fees." });
   }
   const invoices = db
     .prepare('SELECT * FROM fee_invoices WHERE student_id = ? ORDER BY due_date IS NULL, due_date, id DESC')
-    .all(req.params.studentId)
+    .all(sid)
     .map(summarize);
   res.json({ invoices });
 });
@@ -80,20 +94,21 @@ router.get('/student/:studentId', (req, res) => {
 // Admin: create an invoice for a student
 router.post('/', requireRole('admin'), (req, res) => {
   const { student_id, term, amount_due, due_date } = req.body || {};
-  const dueNum = Number(amount_due);
+  const sid = toId(student_id);
+  const dueNum = r2(amount_due);
 
-  if (!student_id || !term || !String(term).trim() || !Number.isFinite(dueNum) || dueNum <= 0) {
+  if (!sid || !term || !String(term).trim() || !Number.isFinite(dueNum) || dueNum <= 0) {
     return res.status(400).json({ error: 'Valid student, term, and positive amount due are required.' });
   }
 
-  const student = db.prepare('SELECT id FROM students WHERE id = ?').get(student_id);
+  const student = db.prepare('SELECT id FROM students WHERE id = ?').get(sid);
   if (!student) {
     return res.status(404).json({ error: 'Student not found.' });
   }
 
   const info = db
     .prepare('INSERT INTO fee_invoices (student_id, term, amount_due, due_date) VALUES (?,?,?,?)')
-    .run(student_id, String(term).trim(), dueNum, due_date || null);
+    .run(sid, String(term).trim(), dueNum, due_date || null);
 
   const created = db.prepare('SELECT * FROM fee_invoices WHERE id = ?').get(info.lastInsertRowid);
   res.status(201).json({ id: info.lastInsertRowid, invoice: summarize(created) });
@@ -101,22 +116,27 @@ router.post('/', requireRole('admin'), (req, res) => {
 
 // Admin: record a payment against an invoice
 router.post('/:invoiceId/payments', requireRole('admin'), (req, res) => {
+  const invoiceId = toId(req.params.invoiceId);
+  if (!invoiceId) {
+    return res.status(400).json({ error: 'Invalid invoice ID.' });
+  }
+
   const { amount, method } = req.body || {};
-  const payNum = Number(amount);
+  const payNum = r2(amount);
 
   if (!Number.isFinite(payNum) || payNum <= 0) {
     return res.status(400).json({ error: 'Valid positive payment amount is required.' });
   }
 
-  const invoice = db.prepare('SELECT * FROM fee_invoices WHERE id = ?').get(req.params.invoiceId);
+  const invoice = db.prepare('SELECT * FROM fee_invoices WHERE id = ?').get(invoiceId);
   if (!invoice) {
     return res.status(404).json({ error: 'Invoice not found.' });
   }
 
   db.prepare('INSERT INTO fee_payments (invoice_id, amount, method, recorded_by) VALUES (?,?,?,?)')
-    .run(req.params.invoiceId, payNum, method || 'cash', req.user.id);
+    .run(invoiceId, payNum, method || 'cash', req.user.id);
 
-  const updatedInvoice = db.prepare('SELECT * FROM fee_invoices WHERE id = ?').get(req.params.invoiceId);
+  const updatedInvoice = db.prepare('SELECT * FROM fee_invoices WHERE id = ?').get(invoiceId);
   res.status(201).json(summarize(updatedInvoice));
 });
 
