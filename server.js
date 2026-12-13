@@ -4,6 +4,11 @@ const path = require('path');
 require('./db'); // ensures tables exist + admin seeded before routes load
 
 const app = express();
+
+if (!process.env.JWT_SECRET) {
+  console.warn('Warning: JWT_SECRET is not set. Set JWT_SECRET in your environment variables.');
+}
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -19,12 +24,25 @@ app.use('/api/notices', require('./routes/notices'));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'API route not found.' });
+});
+
 // Website lives at /, the portal (login + dashboard) at /portal/. Unknown paths fall back sensibly.
 app.get(/^\/portal(\/.*)?$/, (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'portal', 'index.html'));
+  res.sendFile(path.join(__dirname, 'public', 'portal', 'index.html'), err => {
+    if (err && !res.headersSent) {
+      res.status(err.statusCode || 404).send('Portal page not found.');
+    }
+  });
 });
+
 app.get(/^(?!\/api).*/, (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(__dirname, 'public', 'index.html'), err => {
+    if (err && !res.headersSent) {
+      res.status(err.statusCode || 404).send('Page not found.');
+    }
+  });
 });
 
 const PORT = process.env.PORT || 4000;
