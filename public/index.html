@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walt Academy of Excellence | Ugunja, Kenya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --maroon: #6b1a2a; --maroon-d: #4a111c; --gold: #c9a45c; --sand: #f6f1ea; --ink: #2a1d1f; --mute: #6f6264; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Jost', system-ui, sans-serif; background: var(--sand); color: var(--ink); line-height: 1.6; }
+    header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 6vw; background: var(--maroon-d); color: #fff; }
+    .brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; color: #fff; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: .95rem; }
+    nav a { color: #f3e8dc; text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    .btn { background: var(--gold); color: var(--maroon-d); padding: 9px 18px; border-radius: 4px; font-weight: 500; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #dcb978; }
+    .hero { position: relative; min-height: 72vh; display: flex; align-items: center; padding: 64px 6vw; color: #fff; background: url('./images/hero-campus.jpg') center/cover no-repeat; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(74,17,28,.88), rgba(74,17,28,.35)); }
+    .hero-inner { position: relative; z-index: 1; max-width: 580px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; margin-bottom: 10px; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; margin-bottom: 14px; }
+    .hero p { font-size: 1.05rem; margin-bottom: 24px; color: #f6efe8; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-ghost { border: 1px solid var(--gold); color: #fff; padding: 9px 18px; border-radius: 4px; text-decoration: none; }
+    section { padding: 64px 6vw; }
+    section h2 { font-size: 2.1rem; color: var(--maroon); margin-bottom: 10px; }
+    .lead { color: var(--mute); max-width: 660px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card { background: #fff; border: 1px solid #eadfd0; border-radius: 6px; overflow: hidden; }
+    .card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .card-body { padding: 20px; }
+    .card-body h3 { font-size: 1.35rem; color: var(--maroon); margin-bottom: 6px; }
+    .portal-strip { background: #fff; border-top: 1px solid #eadfd0; border-bottom: 1px solid #eadfd0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer { background: var(--maroon-d); color: #e9dcd0; padding: 28px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top">Walt Academy</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="/portal/">Student Portal</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Ugunja, Siaya County, Kenya</div>
+        <h1>Walt Academy of Excellence</h1>
+        <p>Fountain of Knowledge, Wisdom and Skills. Quality CBC education from Playgroup through Junior Secondary.</p>
+        <div class="actions">
+          <a class="btn" href="/portal/">Go to Student Portal</a>
+          <a class="btn-ghost" href="#contact">Enquire Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Education at Every Stage</h2>
+      <p class="lead">Competency-Based Curriculum (CBC) learning supported by dedicated educators, modern classrooms, science facilities, and co-curricular programs.</p>
+      <div class="grid" id="facilities">
+        <article class="card">
+          <img src="./images/classroom.jpg" alt="Walt Academy primary classroom">
+          <div class="card-body">
+            <h3>Primary Classrooms</h3>
+            <p>Interactive lessons combining foundational literacy, numeracy, and guided digital tools.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/library-lab.jpg" alt="Walt Academy library and science lab">
+          <div class="card-body">
+            <h3>Library &amp; Science Lab</h3>
+            <p>Hands-on experiments, research, and STEM readiness for Junior Secondary learners.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/sports-field.jpg" alt="Walt Academy playing field">
+          <div class="card-body">
+            <h3>Sports &amp; Co-Curriculars</h3>
+            <p>Football, athletics, music, and leadership activities for balanced growth.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="portal-strip">
+      <div>
+        <h2>Student &amp; Parent Portal</h2>
+        <p class="lead" style="margin-bottom:0">Check attendance, academic results, fee balances, and school notices in one place.</p>
+      </div>
+      <a class="btn" href="/portal/">Open Student Portal</a>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div>
+      <strong>Walt Academy of Excellence</strong><br>
+      P.O. Box 147-40606, Ugunja &middot; Waltacademyofexcellence3@gmail.com
+    </div>
+    <div>&copy; 2026 Walt Academy of Excellence. All rights reserved.</div>
+  </footer>
+</body>
+</html>
